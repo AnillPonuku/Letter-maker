@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IECE Letter Studio</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="IECE">
+      <div class="brand-text"><strong>Letter Studio</strong><span>Official letters on the IECE letterhead</span></div>
+    </div>
+    <nav class="top-actions" aria-label="Main">
+      <button id="btnNew" class="btn ghost sm" title="Start a new letter">＋ New letter</button>
+      <button id="btnRegister" class="btn ghost sm" title="Letters issued so far">Register</button>
+      <button id="btnSettings" class="btn ghost sm">Settings</button>
+      <button id="btnHelp" class="btn ghost sm">Help</button>
+    </nav>
+  </header>
+
+  <nav class="stepper" id="stepper" aria-label="Steps">
+    <button data-go="1"><b>1</b><span>Letterhead</span></button>
+    <i></i>
+    <button data-go="2"><b>2</b><span>Letter or document</span></button>
+    <i></i>
+    <button data-go="3"><b>3</b><span>Write</span></button>
+    <i></i>
+    <button data-go="4"><b>4</b><span>Layout &amp; check</span></button>
+    <i></i>
+    <button data-go="5"><b>5</b><span>Download</span></button>
+  </nav>
+
+  <main id="main">
+    <!-- STEP 1 -->
+    <section class="step" data-step="1">
+      <div class="step-head">
+        <h1>Choose the letterhead</h1>
+        <p>Pick the approved IECE design for this letter. The signature and stamp are printed only on the last page.</p>
+      </div>
+      <div class="cards lh-cards" id="lhCards"></div>
+      <div class="panel sig-panel" id="sigPanel"></div>
+      <div class="sub-head">
+        <h3>Your own letterhead designs</h3>
+        <p>Upload a PDF, PNG or JPG design to reuse it. The original file is kept as it is.</p>
+      </div>
+      <div class="cards lh-cards" id="lhCustom"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" data-step="2">
+      <div class="step-head">
+        <h1>What are you writing?</h1>
+        <p>Pick a letter type. The wording and layout are ready, so you only fill in the details. You can change any word later.</p>
+      </div>
+      <div class="cards type-cards" id="typeCards"></div>
+      <div class="sub-head">
+        <h3>Documents — material with several pages</h3>
+        <p>Activity lists, trainer copies and handouts: headings, pictures, tables and page numbers. You choose on which pages the letterhead header, footer and watermark are printed.</p>
+      </div>
+      <div class="cards type-cards" id="docCards"></div>
+      <div class="sub-head" id="myTypesHead">
+        <h3>Your saved letter types</h3>
+        <p>Save any letter as a reusable type from the <em>Edit wording</em> tab in step 3.</p>
+      </div>
+      <div class="cards type-cards" id="myTypes"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step split" data-step="3">
+      <div class="work">
+        <div class="tabs" role="tablist">
+          <button role="tab" data-tab="details" class="on"><b>A</b> Fill in details</button>
+          <button role="tab" data-tab="text"><b>B</b> Edit wording</button>
+        </div>
+        <div class="tabpane" data-pane="details">
+          <div class="mode-switch" id="modeSwitch" role="radiogroup" aria-label="How many letters">
+            <button data-mode="single" class="on">One letter</button>
+            <button data-mode="batch">Many letters from Excel</button>
+          </div>
+          <div id="detailsForm"></div>
+          <div id="batchPanel" hidden></div>
+        </div>
+        <div class="tabpane" data-pane="text" hidden>
+          <div id="importNotes"></div>
+          <div class="toolbar" id="toolbar" role="toolbar" aria-label="Formatting">
+            <select id="paraStyle" title="Paragraph style" aria-label="Paragraph style">
+              <option value="p">Normal text</option><option value="h1">Title</option><option value="h2">Heading</option><option value="h3">Sub-heading</option>
+            </select>
+            <span class="sep"></span>
+            <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+            <button data-cmd="superscript" title="Superscript (e.g. 5th)">x<sup>2</sup></button>
+            <button data-cmd="subscript" title="Subscript (e.g. H2O)">x<sub>2</sub></button>
+            <span class="sep"></span>
+            <button data-cmd="justifyLeft" title="Align left"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button data-cmd="justifyCenter" title="Centre"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button data-cmd="justifyRight" title="Align right"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button data-cmd="justifyFull" title="Justify"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h12M2 10h12M2 13.5h12" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <span class="sep"></span>
+            <button data-cmd="insertUnorderedList" title="Bullet list">• List</button>
+            <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+            <span class="sep"></span>
+            <div class="menu-wrap">
+              <button id="btnField" title="Insert a fill-in field">{ } Field ▾</button>
+              <div class="menu" id="fieldMenu" hidden></div>
+            </div>
+            <button id="btnTable" title="Insert a table">Table</button>
+            <button id="btnTableLines" title="Show or hide the lines of the table the cursor is in (no lines = side-by-side columns)">Table lines</button>
+            <button id="btnPicture" title="Insert a picture (PNG or JPG)">Picture</button>
+            <select id="picSize" title="Size of the selected picture" aria-label="Picture size" hidden>
+              <option value="">Picture size…</option><option value="25">Small (¼ width)</option><option value="40">Medium (40%)</option><option value="60">Large (60%)</option><option value="100">Full width</option>
+            </select>
+            <button id="btnPageBreak" title="Start a new page here">Page break</button>
+            <button id="btnToc" title="Insert a contents page made from your headings">Contents</button>
+            <span class="sep"></span>
+            <button id="btnAutoFormat" class="accent" title="Apply IECE house style: centre the reference number and subject, right-align the date, bold the labels. Wording is never changed.">✨ Auto-format</button>
+            <button data-cmd="removeFormat" title="Clear bold/italic/underline">Clear format</button>
+            <span class="sep"></span>
+            <button data-cmd="undo" title="Undo (Ctrl+Z)">↶</button>
+            <button data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
+          </div>
+          <div class="editor-wrap">
+            <div id="editor" class="editor" contenteditable="true" spellcheck="true" aria-label="Letter text"></div>
+          </div>
+          <div class="editor-foot">
+            <span><kbd>Enter</kbd> new paragraph · <kbd>Shift</kbd>+<kbd>Enter</kbd> new line · yellow boxes are details from tab A</span>
+            <button id="btnSaveType" class="btn ghost sm">Save as my letter type</button>
+          </div>
+        </div>
+      </div>
+      <div class="preview-slot" data-slot="3"></div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step split" data-step="4">
+      <div class="work">
+        <div class="panel checks-panel">
+          <h3>Checks</h3>
+          <ul class="checks" id="checkList"></ul>
+        </div>
+        <div class="panel">
+          <h3>Text</h3>
+          <div class="ctl-grid">
+            <label class="ctl"><span>Font</span>
+              <select id="stFamily"><option value="sans">Arial</option><option value="serif">Times New Roman</option></select></label>
+            <div class="ctl"><span>Font size</span><div class="stepper-in" data-key="size" data-step="0.5" data-min="8" data-max="16" data-unit="pt"></div></div>
+            <div class="ctl"><span>Line spacing</span><div class="stepper-in" data-key="lineSpacing" data-step="0.02" data-min="0.9" data-max="2" data-unit="×"></div></div>
+            <div class="ctl"><span>Paragraph spacing</span><div class="stepper-in" data-key="paraSpacing" data-step="1" data-min="0" data-max="36" data-unit="pt"></div></div>
+          </div>
+          <div class="ctl-grid" id="headSizes">
+            <div class="ctl"><span>Title size</span><div class="stepper-in" data-key="hd.title" data-step="0.5" data-min="10" data-max="36" data-unit="pt"></div></div>
+            <div class="ctl"><span>Heading size</span><div class="stepper-in" data-key="hd.heading" data-step="0.5" data-min="10" data-max="30" data-unit="pt"></div></div>
+            <div class="ctl"><span>Sub-heading size</span><div class="stepper-in" data-key="hd.sub" data-step="0.5" data-min="9" data-max="24" data-unit="pt"></div></div>
+          </div>
+          <div class="ctl-row">
+            <span>Body text alignment</span>
+            <div class="seg" id="stAlign">
+              <button data-align="left">Left</button><button data-align="justify">Justified</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" id="pagePanel">
+          <h3>Page design <small>(what is printed on each page)</small></h3>
+          <div class="pd-row"><span>Letterhead header <small>(logo &amp; name at the top)</small></span><div class="seg" data-pg="header"><button data-v="all">Every page</button><button data-v="first">First page only</button><button data-v="rest">All but first</button><button data-v="none">None</button></div></div>
+          <div class="pd-row"><span>Letterhead footer <small>(address bar at the bottom)</small></span><div class="seg" data-pg="footer"><button data-v="all">Every page</button><button data-v="first">First page only</button><button data-v="last">Last page only</button><button data-v="firstlast">First &amp; last</button><button data-v="rest">All but first</button><button data-v="none">None</button></div></div>
+          <div class="pd-row"><span>Centre logo watermark</span><div class="seg" data-pg="wm"><button data-v="all">Every page</button><button data-v="first">First page only</button><button data-v="rest">All but first</button><button data-v="none">None</button></div></div>
+          <div class="pd-row"><span>Watermark look</span><div class="seg" data-pg="wmLook"><button data-v="faint">Very light (as on the letterhead)</button><button data-v="clear">Clear IECE logo (like the activity manual)</button></div></div>
+          <label class="check"><input type="checkbox" id="pgLogo"> Small IECE logo at the top of page 1 when the header is not printed there</label>
+          <div class="pd-row"><span>Page numbers</span>
+            <div class="inline">
+              <select id="pgNumbers"><option value="none">None</option><option value="bc">Bottom centre</option><option value="br">Bottom right</option></select>
+              <select id="pgNumFormat"></select>
+              <label class="check sm"><input type="checkbox" id="pgSkipFirst"> Not on page 1</label>
+            </div></div>
+          <div class="ctl-grid" id="plainMargins">
+            <div class="ctl"><span>Top margin without header</span><div class="stepper-in" data-key="pg.topPlain" data-step="1" data-min="8" data-max="80" data-unit="mm"></div></div>
+            <div class="ctl"><span>Bottom margin without footer</span><div class="stepper-in" data-key="pg.bottomPlain" data-step="1" data-min="8" data-max="80" data-unit="mm"></div></div>
+          </div>
+          <p class="muted small" id="pageNote"></p>
+        </div>
+        <div class="panel">
+          <h3>Position on the page <small>(text area, in mm from the edge)</small></h3>
+          <div class="ctl-grid four">
+            <div class="ctl"><span>Top</span><div class="stepper-in" data-key="m.top" data-step="1" data-min="5" data-max="150" data-unit="mm"></div></div>
+            <div class="ctl"><span>Bottom</span><div class="stepper-in" data-key="m.bottom" data-step="1" data-min="5" data-max="150" data-unit="mm"></div></div>
+            <div class="ctl"><span>Left</span><div class="stepper-in" data-key="m.left" data-step="1" data-min="5" data-max="80" data-unit="mm"></div></div>
+            <div class="ctl"><span>Right</span><div class="stepper-in" data-key="m.right" data-step="1" data-min="5" data-max="80" data-unit="mm"></div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost sm" id="btnUp">↑ Move text up</button>
+            <button class="btn ghost sm" id="btnDown">↓ Move text down</button>
+          </div>
+        </div>
+        <div class="panel" id="fitPanel">
+          <h3>Smart fit</h3>
+          <label class="check"><input type="checkbox" id="stFit"> Keep the letter on one page when it only just spills over</label>
+          <div class="ctl-row"><span>Never shrink text below</span><div class="stepper-in" data-key="minSize" data-step="0.5" data-min="8" data-max="14" data-unit="pt"></div></div>
+          <p class="muted small" id="fitNote"></p>
+        </div>
+        <div class="panel">
+          <h3>Presets &amp; history</h3>
+          <div class="btn-row">
+            <select id="presetSel"><option value="">Load a saved preset…</option></select>
+            <button class="btn ghost sm" id="btnSavePreset">Save as preset</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost sm" id="btnStUndo">↶ Undo</button>
+            <button class="btn ghost sm" id="btnStRedo">↷ Redo</button>
+            <button class="btn ghost sm" id="btnStReset">Reset to IECE standard</button>
+          </div>
+        </div>
+      </div>
+      <div class="preview-slot" data-slot="4"></div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step split" data-step="5">
+      <div class="work">
+        <div class="panel summary" id="summary"></div>
+        <div class="panel" id="exportPanel">
+          <h3>File</h3>
+          <label class="fld"><span>File name</span>
+            <div class="inline"><input type="text" id="fileName" spellcheck="false"><button class="btn ghost sm" id="btnAutoName" title="Rebuild the name from the letter">Auto</button></div>
+          </label>
+          <div class="fmt-cards" id="fmtCards">
+            <label class="fmt"><input type="checkbox" value="pdf"><span><b>PDF</b><small>Official final copy. Looks exactly like the preview.</small></span></label>
+            <label class="fmt"><input type="checkbox" value="docx"><span><b>Word (.docx)</b><small>Editable. Spacing may shift slightly on other computers.</small></span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="saveReg" checked> <span id="saveRegLbl">Record this letter in the register</span></label>
+          <div class="btn-row big">
+            <button class="btn primary lg" id="btnDownload">Download</button>
+            <button class="btn ghost" id="btnPrint" title="Open the PDF to print it">Print</button>
+          </div>
+          <div class="progress" id="progress" hidden><div></div><span></span></div>
+        </div>
+        <div class="panel done-panel" id="doneState" hidden></div>
+      </div>
+      <div class="preview-slot" data-slot="5"></div>
+    </section>
+  </main>
+
+  <!-- shared live preview (moved between steps 3, 4 and 5) -->
+  <div id="previewPane" class="preview">
+    <div class="preview-bar">
+      <div class="pv-status" id="pvStatus"></div>
+      <div class="pv-tools">
+        <label class="check sm" title="Show the text area and protected areas"><input type="checkbox" id="pvGuides"> Guides</label>
+        <label class="check sm" title="Highlight the details you filled in (screen only)"><input type="checkbox" id="pvHl" checked> Highlight details</label>
+        <select id="pvZoom" aria-label="Zoom"><option value="fit">Fit</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select>
+      </div>
+    </div>
+    <div class="preview-scroll" id="pvScroll"><div id="pages"></div></div>
+  </div>
+
+  <footer class="actionbar">
+    <button class="btn ghost" id="btnBack">← Back</button>
+    <div class="hint" id="stepHint"></div>
+    <button class="btn primary" id="btnNext">Next →</button>
+  </footer>
+
+  <input type="file" id="fileDocx" accept=".docx,.doc" hidden>
+  <input type="file" id="fileTpl" accept=".pdf,.png,.jpg,.jpeg" hidden>
+  <input type="file" id="fileSheet" accept=".xlsx,.csv,.xls,.txt" hidden>
+  <input type="file" id="fileBackup" accept=".json" hidden>
+  <input type="file" id="fileImg" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp" hidden>
+
+  <script src="js/lib/pdf-lib.min.js"></script>
+  <script src="js/lib/jszip.min.js"></script>
+  <script src="js/assets.js"></script>
+  <!-- private: MD signature & company stamp (kept out of Git; the tool works without it) -->
+  <script src="js/signature-stamp.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/importers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

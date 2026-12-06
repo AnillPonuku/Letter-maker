@@ -1,0 +1,11 @@
+# PRIVATE: the Managing Director's signature and the company stamp.
+# Never commit or upload these. Copy them to IECE computers by hand (e.g. USB drive).
+js/signature-stamp.js
+assets/signature.png
+assets/stamp.png
+
+# Windows / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
